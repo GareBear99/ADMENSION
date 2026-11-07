@@ -410,11 +410,11 @@ const ClickPulses = (() => {
 const GlyphDrift = (() => {
   let root;
   const glyphs = [
-    "assets/omen/glyphs/ash/128.png",
-    "assets/omen/glyphs/wind/128.png",
-    "assets/omen/glyphs/flood/128.png",
-    "assets/omen/glyphs/stone/128.png",
-    "assets/omen/glyphs/void/128.png",
+    "../dicerz/assets/glyphs/ash.svg",
+    "../dicerz/assets/glyphs/wind.svg",
+    "../dicerz/assets/glyphs/flood.svg",
+    "../dicerz/assets/glyphs/stone.svg",
+    "../dicerz/assets/glyphs/void.svg",
   ];
   const items = [];
   let W=1,H=1;
@@ -475,27 +475,27 @@ const GlyphDrift = (() => {
 
 const OMEN = (() => {
   const GLYPHS = [
-    {key:"ASH",   img:"assets/omen/glyphs/ash/256.png",   msgs:[
+    {key:"ASH",   img:"../dicerz/assets/glyphs/ash.svg",   msgs:[
       "A spark wants a sacrifice. Cut what is dead weight.",
       "Ignition is near — but only if you commit.",
       "A small burn prevents a large fire."
     ]},
-    {key:"WIND",  img:"assets/omen/glyphs/wind/256.png",  msgs:[
+    {key:"WIND",  img:"../dicerz/assets/glyphs/wind.svg",  msgs:[
       "Pressure changes in silence. Watch the invisible.",
       "A drift becomes a storm if ignored.",
       "Let the system breathe — loosen one constraint."
     ]},
-    {key:"FLOOD", img:"assets/omen/glyphs/flood/256.png", msgs:[
+    {key:"FLOOD", img:"../dicerz/assets/glyphs/flood.svg", msgs:[
       "Momentum is rising. Ride it — don’t fight it.",
       "A washout clears noise. Wait for the clean signal.",
       "Overflow means scale… or drown. Choose."
     ]},
-    {key:"STONE", img:"assets/omen/glyphs/stone/256.png", msgs:[
+    {key:"STONE", img:"../dicerz/assets/glyphs/stone.svg", msgs:[
       "Stability first. The next move must be safe.",
       "Anchor your risk; grow from the base.",
       "Hard rules protect soft minds."
     ]},
-    {key:"VOID",  img:"assets/omen/glyphs/void/256.png",  msgs:[
+    {key:"VOID",  img:"../dicerz/assets/glyphs/void.svg",  msgs:[
       "Reset the loop. Begin again with one clean rule.",
       "Silence is a signal. Pause to avoid chaos.",
       "A void is not empty — it is potential."

@@ -42,7 +42,7 @@ yarn-error.log*
 __pycache__/
 
 # === Screenshots & Test Artifacts ===
-*.png
+screenshot*.png
 screenshots/
 debug-*.js
 capture-*.js

@@ -396,6 +396,10 @@
           <strong>❌ You must agree to Terms of Service</strong><br>
           Please complete the steps and agree to continue.
         </div>
+        <div id="vallis_gate_notice" class="message-box warning hidden" style="margin-bottom:16px">
+          <strong>⏳ VALLIS — Coming Soon</strong><br>
+          This link goes to a VALLIS page, which is coming soon and not live yet. You can still continue, but the destination will show a coming soon page.
+        </div>
         <div class="link-name" id="linkName1">Loading...</div>
         <div class="link-dest" id="linkDest1"></div>
         
@@ -600,7 +604,21 @@ function initPage() {
     }
   });
   document.getElementById('customMessage').textContent = msg;
-  
+
+  // VALLIS gate notice (display-only): if the destination is a gated VALLIS
+  // page, say so on step 1 so the user knows before investing ~19s.
+  // This does NOT change the step machine, timers, buttons, or destination.
+  try {
+    const destLower = String(dest).toLowerCase();
+    const isVallisDest = destLower.includes('/vallis/') ||
+      destLower.includes('/vallis-lore-wiki/') ||
+      destLower.includes('/vallis_liquidity/');
+    if (isVallisDest) {
+      const notice = document.getElementById('vallis_gate_notice');
+      if (notice) notice.classList.remove('hidden');
+    }
+  } catch (e) { /* notice is best-effort; never block the flow */ }
+
   // Check for ToS error
   if (params.get('tos_msg') === '1') {
     const err = document.getElementById('tos_error');

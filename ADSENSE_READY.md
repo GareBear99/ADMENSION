@@ -1,6 +1,6 @@
 # ADMENSION - Google AdSense Integration — IN PROGRESS ⚠️
 
-**Status:** NOT READY — root site not connected yet (no `garebear99.github.io` repo, so no ads.txt and no AdSense code at the domain root); business-model decisions outstanding (see ADSENSE_COMPLIANCE.md). Slot IDs are NOT the blocker: Auto ads is ON and zero ad units exist in the account, so there are no slot IDs to paste yet — that is a later step. (Corrected 2026-11-03; account verified live.)
+**Status:** TECHNICALLY READY, POLICY-BLOCKED — root site is live (`garebear99.github.io` with ads.txt + Auto ads code at the domain root, verified 2026-12-04); privacy policy, About, and Contact pages are live and linked from every main page; revenue share is consistent at 13% across site and PDFs (decided 2026-12-04). The remaining blocker is the business model itself (paying creators from ad revenue + forced 3-step interstitial = incentivized-traffic risk, see ADSENSE_COMPLIANCE.md Decisions 1–2), plus a Google-certified CMP for EEA/UK/CH traffic. Slot IDs are NOT the blocker: Auto ads is ON and zero ad units exist in the account, so there are no slot IDs to paste yet — that is a later, post-approval step. Do not submit until the Decisions 1–2 risk is accepted or restructured.
 **Publisher ID:** ca-pub-5584590642779290  
 **Date:** January 7, 2026
 
@@ -168,7 +168,7 @@ risks a policy rejection, not just a delay.
 ### ✅ Required Pages
 - Privacy Policy: privacy-policy.html ✅
 - Terms of Service: Mentioned in interstitial flow ✅
-- Contact Information: Donation addresses in support modal ✅
+- Contact Information: contact.html + GitHub issues ✅ (added 2026-12-04)
 
 ---
 

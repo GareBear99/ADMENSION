@@ -32,8 +32,9 @@
  *    b) "ADMENSION Rectangle" → Responsive → Square     → Copy slot ID
  *    c) "ADMENSION Vertical"  → Responsive → Vertical   → Copy slot ID
  * 3. Paste each slot ID into SLOT_IDS below. Until then they stay empty
- *    on purpose: the loader shows labelled placeholders and reports
- *    NO SLOT ID instead of rendering anything fake. Never invent a slot ID.
+ *    on purpose: the loader reports NO SLOT ID in the console instead of
+ *    rendering anything fake (labelled placeholder boxes show only on
+ *    localhost or with ?ads-debug=1, never to visitors). Never invent a slot ID.
  *    NOTE (2026-11-03, verified in the AdSense account): ZERO ad units
  *    exist, so no slot IDs exist anywhere yet — that is a LATER step, not
  *    a blocker. Auto ads is ON for the site, so ads serve from the pub-ID
@@ -145,7 +146,10 @@
     renderTimeout: 5000,        // Time to wait for ad to render before marking failed
     retryAttempts: 2,           // Retry failed placements
     retryDelay: 3000,           // Delay between retries
-    showPlaceholders: true,     // Show placeholder boxes when slot IDs not configured
+    // Placeholder boxes are a developer aid only: show them on localhost
+    // or with ?ads-debug=1, never to visitors or AdSense reviewers.
+    showPlaceholders: /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)
+      || /[?&]ads-debug=1/.test(window.location.search),
     validateAfterMs: 6000,      // Run validation this many ms after page load
   };
 

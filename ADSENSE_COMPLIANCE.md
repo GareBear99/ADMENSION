@@ -10,14 +10,17 @@ exact list of what has to change (or be accepted) before AdSense can
 approve the site.
 
 **Current state after the cleanup:**
-- Ads are technically wired and verifiable: `src/ad-loader.js` v3.0
-  discovers containers dynamically; `VALLIS/admension-ads.js` v2.0
-  carries slot plumbing and guarantees the AdSense Auto ads script is
-  present on every VALLIS page. The manual placements still render
-  placeholders because **SLOT_IDS are empty by design** — verified
+- Ads are technically wired and verifiable on ADMENSION pages:
+  `src/ad-loader.js` v3.0 discovers containers dynamically (27 portal +
+  4 interstitial). **SLOT_IDS are empty by design** — verified
   2026-11-03, **zero ad units exist in the AdSense account**, so there
-  are no slot IDs anywhere yet. Creating the units is a later step for
-  Gary; Auto ads (pub ID only, ON for the site) serves in the meantime.
+  are no slot IDs anywhere yet. Creating the units is a post-approval
+  step; Auto ads (pub ID only, ON for the site) serves in the meantime.
+  Empty manual placements show nothing to visitors (placeholder boxes
+  are localhost/?ads-debug=1 only, since 2026-12-04). **VALLIS pages
+  carry no ads at all** — the AdSense script and injector were removed
+  from every VALLIS copy on 2026-12-03 (Gary's rule: ads on ADMENSION,
+  none on VALLIS), and VALLIS sits behind the coming-soon gate.
 - **Continuity restored (the point of this pass):** VALLIS stays
   integrated in the portal — portal → VALLIS home → wiki/games →
   ads — verified end to end 2026-11-03 (42/42 checks: every hop 200,
@@ -28,8 +31,14 @@ approve the site.
   page linked a PDF at the wrong path; both are fixed.
 - Copy is consistent at **13%** pool share everywhere (standardised
   2026-11-03 per CHANGELOG Issue #15, which already decided 13% is
-  correct over 33% / 1/3). The VALLIS paper PDFs still say 1/3 and
-  33.33% — they need regenerating from the corrected HTML paper.
+  correct over 33% / 1/3). **Decided 2026-12-04** (Gary delegated:
+  "whatever's smartest"): the share stays **13%** — it is the deliberate,
+  implemented number (site copy, pool maths, 6.5% bootstrap, contracts),
+  and the PDFs were stale derivatives. The VALLIS paper PDFs were
+  regenerated to 13% on 2026-12-04 (ADMENSION copy and standalone copy),
+  so site, HTML paper, and PDFs now agree. Semantics: 13% of received
+  ad revenue is pooled (cap $10,000/month) and distributed to creators;
+  ADMENSION keeps the rest.
 - The duplicate `privacy.html` (which collected wallet addresses for
   payouts) was deleted; `privacy-policy.html` is now the single policy
   and is linked from the footer of every main page. It contains no
@@ -121,13 +130,13 @@ before applying.
   gambling-content approval and restricted-category opt-in, with
   near-zero fill otherwise.
 - **"154 ad placements" (repo description):** the number appears
-  nowhere in code or docs; the real count is 31 loader containers +
-  3 injected VALLIS units per VALLIS page. The GitHub repo
-  description can only be edited on GitHub — Gary (or someone with
-  repo settings access) must correct it there.
-- **13% vs 1/3 vs 33%:** standardised to 13% per CHANGELOG Issue
-  #15. If Gary says the real number is 1/3, flip it the other way —
-  one `sed` across the repo; the fix log lists every file touched.
+  nowhere in code or docs; the real count is 31 loader containers on
+  ADMENSION pages (27 portal + 4 interstitial). VALLIS pages carry no
+  ads at all since 2026-12-03 (Gary's rule). The GitHub repo
+  description is corrected via the GitHub API when the finish pass
+  pushes (2026-12-04).
+- **13% vs 1/3 vs 33%:** DECIDED 2026-12-04 — 13% everywhere,
+  PDFs regenerated to match (see Current state above).
 - **Slot IDs:** verified 2026-11-03 — the AdSense account has ZERO ad
   units, so no slot IDs exist anywhere to fetch. Creating the three
   units (Banner / Rectangle / Vertical) is a later step for Gary, after

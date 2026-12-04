@@ -49,6 +49,22 @@
     <priority>0.5</priority>
   </url>
 
+  <!-- About Page -->
+  <url>
+    <loc>https://garebear99.github.io/ADMENSION/about.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <!-- Contact Page -->
+  <url>
+    <loc>https://garebear99.github.io/ADMENSION/contact.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
   <!-- Interstitial (link redirect page) -->
   <url>
     <loc>https://garebear99.github.io/ADMENSION/interstitial.html</loc>

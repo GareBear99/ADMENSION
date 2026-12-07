@@ -1,63 +1,45 @@
 /**
- * ADMENSION Ad Fallback Waterfall v1.0
+ * ADMENSION sourced-network waterfall v2.0 (path B, 2026-12-07)
  *
- * Priority: Google AdSense (Tier-1 geos) → Fallback network (Tier-2/3 or AdSense blocked) → Placeholder
+ * ADMENSION runs ONLY a sourced ad network that permits the creator
+ * revenue-share model (Adsterra first, written manager approval required
+ * before code goes live; AdMaven fallback) plus direct 72-hour sponsors.
+ * Google AdSense NEVER runs on ADMENSION — AdSense lives on the separate
+ * TizWildin Entertainment HUB. Anchors must never swap to AdSense.
  *
- * SETUP:
- * 1. Sign up for a fallback network (AdsTerra, PropellerAds, or similar)
- * 2. Paste your fallback network script URL + zone ID below
- * 3. The waterfall auto-routes based on geo tier and AdSense availability
+ * Direct sponsor wins the anchor; network fills gaps only when no
+ * sponsor is active (see src/ads-config.js sponsorFallback).
+ *
+ * SETUP: after written approval, paste zone script URL + zone IDs below
+ * and set enabled: true. Until then this file renders nothing.
  */
 (function(){
   'use strict';
 
   var CFG = {
-    // AdSense publisher ID (already loaded globally)
-    adsenseClient: 'ca-pub-5584590642779290',
-
-    // Fallback ad network config — FILL IN AFTER SIGNING UP
-    // Example: AdsTerra native banner
-    fallback: {
-      enabled: false,       // Set to true after configuring
-      provider: 'adsterra', // 'adsterra', 'propellerads', or 'custom'
-      scriptUrl: '',        // Paste fallback network script URL here
-      zoneId: '',           // Paste zone/placement ID here
-      bannerZoneId: '',     // Banner zone for anchor ads
+    // Sourced network config — FILL IN AFTER WRITTEN APPROVAL
+    network: {
+      enabled: false,       // Set true only after written manager approval
+      provider: 'adsterra', // 'adsterra' (starter) or 'admaven' (fallback)
+      scriptUrl: '',        // Zone script URL from the network dashboard
+      zoneId: '',           // Default zone/placement ID
+      bannerZoneId: '',     // Banner zone for anchor ads (728x90)
       nativeZoneId: '',     // Native zone for in-content
+      verticalZoneId: '',   // Vertical zone for side anchors (160x600/300x600)
     },
 
-    // Geo-tier ad routing
-    // Tier-1: Always use AdSense (highest CPM)
-    // Tier-2: AdSense primary, fallback if unfilled
-    // Tier-3: Fallback primary (preserves AdSense fill rate for premium geos)
-    tierRouting: {
-      1: 'adsense',           // Premium geos: always AdSense
-      2: 'adsense-fallback',  // Mid geos: AdSense first, fallback if blocked/unfilled
-      3: 'fallback-adsense',  // Low geos: fallback first (preserves AdSense quality)
-    },
-
-    // Timing
-    adsenseTimeout: 3000,  // Wait 3s for AdSense before trying fallback
-    checkInterval: 500,    // Check fill status every 500ms
+    // Every geo routes to the sourced network. No AdSense route exists.
+    tierRouting: { 1: 'sourced-network', 2: 'sourced-network', 3: 'sourced-network' },
+    checkInterval: 500,
   };
 
-  // ---- State ----
-  var state = {
-    geoTier: 2,
-    adsenseAvailable: false,
-    fallbackLoaded: false,
-    fillAttempts: {},
-  };
+  var state = { geoTier: 2, networkLoaded: false, fillAttempts: {} };
 
-  // ---- Detect geo tier ----
   function detectGeoTier(){
-    // Use engagement system's geo cache if available
     try{
       var cache = JSON.parse(localStorage.getItem('admension.geo_cache') || '{}');
       if(cache.geoTier) { state.geoTier = cache.geoTier; return; }
     }catch(e){}
-
-    // Fallback: timezone heuristic
     var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
     if(/America\/(New_York|Chicago|Denver|Los_Angeles|Toronto|Vancouver)/.test(tz) ||
        /Europe\/(London|Dublin)/.test(tz) || /Australia/.test(tz)) {
@@ -69,129 +51,66 @@
     }
   }
 
-  // ---- Check if AdSense is available ----
-  function checkAdSense(){
-    state.adsenseAvailable = !!(window.adsbygoogle);
-    return state.adsenseAvailable;
-  }
-
-  // ---- Load fallback network script ----
-  function loadFallbackScript(callback){
-    if(!CFG.fallback.enabled || !CFG.fallback.scriptUrl){
+  function loadNetworkScript(callback){
+    if(!CFG.network.enabled || !CFG.network.scriptUrl){
       if(callback) callback(false);
       return;
     }
-    if(state.fallbackLoaded){
-      if(callback) callback(true);
-      return;
-    }
+    if(state.networkLoaded){ if(callback) callback(true); return; }
     var s = document.createElement('script');
-    s.src = CFG.fallback.scriptUrl;
+    s.src = CFG.network.scriptUrl;
     s.async = true;
-    s.onload = function(){ state.fallbackLoaded = true; if(callback) callback(true); };
+    s.onload = function(){ state.networkLoaded = true; if(callback) callback(true); };
     s.onerror = function(){ if(callback) callback(false); };
     document.head.appendChild(s);
   }
 
-  // ---- Render fallback ad in a container ----
-  function renderFallbackAd(container, zoneId){
-    if(!zoneId) return false;
+  function zoneForContainer(container){
+    var id = (container && container.id) || '';
+    if(/-rail|-left|-right|-vertical/.test(id)) return CFG.network.verticalZoneId || CFG.network.zoneId;
+    if(/-tall|-in-content|-rectangle/.test(id)) return CFG.network.nativeZoneId || CFG.network.zoneId;
+    return CFG.network.bannerZoneId || CFG.network.zoneId;
+  }
+
+  function renderNetworkAd(container){
+    var zoneId = zoneForContainer(container);
+    if(!container || !zoneId) return false;
     container.innerHTML = '';
-    // Generic fallback: create a div for the fallback network to target
     var div = document.createElement('div');
-    div.setAttribute('data-fallback-zone', zoneId);
+    div.setAttribute('data-network-zone', zoneId);
+    div.setAttribute('data-network-provider', CFG.network.provider);
     div.style.width = '100%';
     div.style.minHeight = container.style.minHeight || '90px';
     container.appendChild(div);
-    // If fallback provider has a push API, use it
-    try{
-      if(CFG.fallback.provider === 'adsterra' && window.atOptions){
-        // AdsTerra native
-      } else if(CFG.fallback.provider === 'propellerads' && window._paN){
-        // PropellerAds
-      }
-    }catch(e){}
     return true;
   }
 
-  // ---- Check if an AdSense <ins> element filled ----
-  function isAdFilled(ins){
-    if(!ins) return false;
-    var status = ins.getAttribute('data-ad-status');
-    if(status === 'filled') return true;
-    if(status === 'unfilled') return false;
-    // Check for iframe (rendered ad)
-    return ins.querySelector('iframe') !== null;
+  function waterfallFill(container){
+    if(!CFG.network.enabled || !container) return;
+    loadNetworkScript(function(ok){ if(ok) renderNetworkAd(container); });
   }
 
-  // ---- Waterfall: try AdSense → fallback → placeholder ----
-  function waterfallFill(containerId, ins){
-    var route = CFG.tierRouting[state.geoTier] || 'adsense-fallback';
-
-    if(route === 'adsense'){
-      // Tier-1: just use AdSense, no fallback
-      return;
-    }
-
-    if(route === 'fallback-adsense' && CFG.fallback.enabled){
-      // Tier-3: try fallback first
-      var container = document.getElementById(containerId);
-      if(container){
-        loadFallbackScript(function(ok){
-          if(ok) renderFallbackAd(container, CFG.fallback.bannerZoneId || CFG.fallback.zoneId);
-        });
-      }
-      return;
-    }
-
-    // Tier-2 or default: wait for AdSense, fallback if unfilled
-    if(!CFG.fallback.enabled) return;
-
-    setTimeout(function(){
-      if(!isAdFilled(ins)){
-        var container = ins ? ins.parentElement : document.getElementById(containerId);
-        if(container){
-          console.log('[AdFallback] AdSense unfilled for #' + containerId + ', loading fallback');
-          loadFallbackScript(function(ok){
-            if(ok) renderFallbackAd(container, CFG.fallback.bannerZoneId || CFG.fallback.zoneId);
-          });
-        }
-      }
-    }, CFG.adsenseTimeout);
-  }
-
-  // ---- Hook into ad-loader placements ----
-  function hookAdLoader(){
-    // Monitor for new AdSense <ins> elements and apply waterfall
-    var observer = new MutationObserver(function(mutations){
-      mutations.forEach(function(m){
-        m.addedNodes.forEach(function(node){
-          if(node.nodeType === 1 && node.classList && node.classList.contains('adsbygoogle')){
-            var container = node.parentElement;
-            if(container && container.id){
-              waterfallFill(container.id, node);
-            }
-          }
-        });
-      });
+  function hookContainers(){
+    document.querySelectorAll('.ad-container[id]').forEach(function(c){
+      waterfallFill(c);
     });
-    observer.observe(document.body, { childList: true, subtree: true });
   }
 
-  // ---- Initialize ----
   detectGeoTier();
-  checkAdSense();
-  hookAdLoader();
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', hookContainers);
+  } else {
+    hookContainers();
+  }
 
-  console.log('[AdFallback] Waterfall v1.0 initialized | Geo Tier:', state.geoTier,
-    '| Route:', CFG.tierRouting[state.geoTier],
-    '| Fallback:', CFG.fallback.enabled ? 'configured' : 'not configured (set up in ad-fallback.js)');
+  console.log('[AdWaterfall] v2.0 sourced-network only | Geo Tier:', state.geoTier,
+    '| Network:', CFG.network.enabled ? CFG.network.provider : 'not configured (written approval + zones pending)');
 
-  // Expose for debugging
   window.ADMENSION_AD_FALLBACK = {
     state: state,
     config: CFG,
-    checkAdSense: checkAdSense,
     detectGeoTier: detectGeoTier,
+    // Back-compat: AdSense is permanently off on ADMENSION.
+    checkAdSense: function(){ return false; },
   };
 })();

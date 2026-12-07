@@ -38,8 +38,8 @@
 const AD_CONFIG = {
   // REPLACE THESE WITH YOUR ACTUAL IDS
   adsense: {
-    client: 'ca-pub-5584590642779290', // Your AdSense publisher ID
-    enabled: true,
+    client: '', // Path B: AdSense never runs on ADMENSION
+    enabled: false, // Path B hard-off
     autoAds: false // Manual placement only — custom tracking system
   },
   

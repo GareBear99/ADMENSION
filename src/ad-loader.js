@@ -50,9 +50,12 @@
   'use strict';
 
   // ============================================================
-  // CONFIGURATION — FILL IN YOUR REAL ADSENSE SLOT IDS HERE
+  // CONFIGURATION — ADMENSION SLOT IDS STAY EMPTY PERMANENTLY (path B)
   // ============================================================
-  const ADSENSE_CLIENT = 'ca-pub-5584590642779290';
+  // Path B (2026-12-07): AdSense never runs on ADMENSION. Sourced network
+  // only (src/ad-fallback.js) + direct sponsors. AdSense lives on the HUB.
+  const ADSENSE_CLIENT = '';
+  const ADSENSE_DISABLED = true;
 
   // Create these 3 ad units in your AdSense dashboard, then paste the slot IDs.
   // DO NOT INVENT slot IDs: a wrong ID renders nothing and can flag the
@@ -314,6 +317,7 @@
   // ADSENSE DETECTION
   // ============================================================
   function waitForAdSense(callback) {
+    if (ADSENSE_DISABLED) { state.adsenseBlocked = true; callback(); return; }
     var checks = 0;
     var maxChecks = 50; // 10 seconds
 
@@ -400,6 +404,10 @@
    * Place a single AdSense ad unit into a container
    */
   function placeAd(containerId, container, config, slotId, attempt) {
+    if (ADSENSE_DISABLED) {
+      state.placements[containerId] = { status: 'adsense-disabled-path-b', ins: null, attempts: 0, rendered: false };
+      return;
+    }
     attempt = attempt || 1;
 
     console.log('[ADMENSION AdLoader] Placing ad: #' + containerId + ' (' + config.type + ', slot=' + slotId + ', attempt=' + attempt + ')');

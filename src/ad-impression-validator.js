@@ -93,7 +93,7 @@
       // Default: Check if publisher ID is set in ads-config
       const publisherId = this.getPublisherId();
       return {
-        approved: publisherId && publisherId !== 'ca-pub-0000000000000000',
+        approved: publisherId && !/^0+$/.test(String(publisherId).replace(/\D/g,'')),
         publisherId: publisherId,
         approvalDate: null
       };

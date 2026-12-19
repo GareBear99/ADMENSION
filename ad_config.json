@@ -7,7 +7,7 @@
     "show_after_seconds": 10,
     "reopen_after_close_seconds": 120,
     "rotation_seconds": 30,
-    "z_index": 9998
+    "z_index": 10000
   },
   "surfaces": {
     "root": {
